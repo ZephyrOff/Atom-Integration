@@ -1,0 +1,39 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Atom",
+        "description": "Address of an Atom node (for example the add-on, port 3000) and an API token created in Atom, Security page. Give it write access to pause filtering and block clients, and restrict it to the Home Assistant IP address.",
+        "data": {
+          "url": "Atom address",
+          "token": "API token",
+          "verify_ssl": "Verify the HTTPS certificate"
+        }
+      },
+      "reauth_confirm": {
+        "title": "New token for {name}",
+        "description": "Atom no longer accepts the API token (deleted, expired or address not allowed). Enter a new one.",
+        "data": { "token": "API token" }
+      }
+    },
+    "error": {
+      "cannot_connect": "Atom cannot be reached at this address.",
+      "invalid_auth": "Token rejected: check it, its expiry date and the allowed addresses.",
+      "unsupported_version": "This Atom version is too old: 0.2.4 or later is required.",
+      "unknown": "Unexpected error while talking to Atom."
+    },
+    "abort": {
+      "already_configured": "This Atom node is already configured.",
+      "reauth_successful": "Token updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Atom",
+        "data": { "scan_interval": "Update interval" },
+        "data_description": { "scan_interval": "Between 10 and 300 seconds. 30 s suits most setups." }
+      }
+    }
+  }
+}

@@ -1,0 +1,102 @@
+pause:
+  name: Mettre le filtrage en pause
+  description: Suspend le filtrage pendant une durée. Les domaines bloqués redeviennent accessibles, le reste du DNS continue de fonctionner.
+  fields:
+    minutes:
+      name: Durée
+      description: Durée de la pause, en minutes.
+      default: 30
+      selector:
+        number:
+          min: 1
+          max: 1440
+          unit_of_measurement: min
+          mode: box
+
+allow_domain:
+  name: Autoriser un domaine temporairement
+  description: Ignore le filtrage pour ce domaine et ses sous-domaines pendant une durée, puis le rétablit tout seul.
+  fields:
+    domain:
+      name: Domaine
+      description: Le domaine à autoriser.
+      required: true
+      example: cdn.exemple.com
+      selector:
+        text:
+    minutes:
+      name: Durée
+      description: Durée de l'autorisation, en minutes.
+      default: 60
+      selector:
+        number:
+          min: 1
+          max: 43200
+          unit_of_measurement: min
+          mode: box
+
+block_client:
+  name: Couper l'accès d'un client ou d'un groupe
+  description: Coupe Internet (et éventuellement le réseau local) pour un client ou un groupe, au niveau du DNS. L'appareil ne peut plus résoudre de noms.
+  target:
+    entity:
+      integration: atom
+      domain: switch
+  fields:
+    minutes:
+      name: Durée
+      description: Rétablit l'accès automatiquement après ce délai. Vide = jusqu'au rétablissement manuel.
+      selector:
+        number:
+          min: 1
+          max: 10080
+          unit_of_measurement: min
+          mode: box
+    internet:
+      name: Couper Internet
+      description: Les noms de domaine publics ne se résolvent plus.
+      default: true
+      selector:
+        boolean:
+    lan:
+      name: Couper le réseau local
+      description: Les noms locaux et les réponses vers des adresses privées sont refusés.
+      default: false
+      selector:
+        boolean:
+
+unblock_client:
+  name: Rétablir l'accès d'un client ou d'un groupe
+  description: Lève la coupure d'Internet et du réseau local.
+  target:
+    entity:
+      integration: atom
+      domain: switch
+
+suspend_filters:
+  name: Suspendre les filtres d'un client ou d'un groupe
+  description: Laisse passer toutes les requêtes du client ou du groupe pendant une durée (listes et règles ignorées), puis le filtrage revient tout seul. Les blocages d'accès restent appliqués.
+  target:
+    entity:
+      integration: atom
+      domain: switch
+  fields:
+    minutes:
+      name: Durée
+      description: Durée de la suspension, en minutes.
+      required: true
+      default: 60
+      selector:
+        number:
+          min: 1
+          max: 10080
+          unit_of_measurement: min
+          mode: box
+
+resume_filters:
+  name: Rétablir les filtres d'un client ou d'un groupe
+  description: Met fin à la suspension des filtres.
+  target:
+    entity:
+      integration: atom
+      domain: switch

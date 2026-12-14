@@ -1,0 +1,39 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connexion à Atom",
+        "description": "Adresse d'un nœud Atom (par exemple celui de l'add-on, port 3000) et un jeton d'API créé dans Atom, page Sécurité. Donne-lui le droit d'écriture pour pouvoir mettre en pause et couper un client, et limite-le à l'adresse IP de Home Assistant.",
+        "data": {
+          "url": "Adresse d'Atom",
+          "token": "Jeton d'API",
+          "verify_ssl": "Vérifier le certificat HTTPS"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Nouveau jeton pour {name}",
+        "description": "Le jeton d'API n'est plus accepté par Atom (supprimé, expiré ou adresse non autorisée). Saisis-en un nouveau.",
+        "data": { "token": "Jeton d'API" }
+      }
+    },
+    "error": {
+      "cannot_connect": "Atom est injoignable à cette adresse.",
+      "invalid_auth": "Jeton refusé : vérifie-le, sa date d'expiration et les adresses autorisées.",
+      "unsupported_version": "Cette version d'Atom est trop ancienne : il faut la 0.2.4 ou plus.",
+      "unknown": "Erreur inattendue en parlant à Atom."
+    },
+    "abort": {
+      "already_configured": "Ce nœud Atom est déjà configuré.",
+      "reauth_successful": "Jeton mis à jour."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Atom",
+        "data": { "scan_interval": "Intervalle de mise à jour" },
+        "data_description": { "scan_interval": "Entre 10 et 300 secondes. 30 s convient à la plupart des installations." }
+      }
+    }
+  }
+}
